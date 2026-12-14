@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const { topic, subtopics, depth, difficulty, gridSize } = await req.json();
     const targetQuestions = (gridSize * gridSize) + 10; // Cadangan +10 soal untuk shuffle & review
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
 
     const prompt = `Anda adalah guru Fisika SMA profesional dan ahli kurikulum. Buat tepat ${targetQuestions} soal pilihan ganda berkualitas tinggi tentang materi Fisika SMA berikut:
 Topik Utama: ${topic}
